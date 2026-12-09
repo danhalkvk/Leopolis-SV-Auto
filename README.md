@@ -1,4 +1,4 @@
-English | [Українська](README.uk.md)
+English | [Українська](README.ua.md)
 
 # Leopolis SV Auto
 
