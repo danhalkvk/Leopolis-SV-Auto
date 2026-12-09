@@ -1,26 +1,81 @@
-# LeoAuto
+English | [Українська](README.uk.md)
 
-Сайт автомайданчика Leopolis SV Auto (Львів, вул. Карла Мікльоша, 178).
+# Leopolis SV Auto
 
-Що вміє сайт:
-- каталог авто в наявності з фільтрами (ціна, рік, пробіг, марка, модель, кузов, пальне, КПП, привід);
-- адмінка для додавання й зняття авто;
-- заявки від покупців і від власників, які хочуть продати авто через майданчик;
-- українська (за замовчуванням) і російська версії.
+Website with a car catalog and an admin panel for a used-car lot in Lviv, Ukraine.
+This repository is public as a demonstration of the project. It is under active development.
 
-## Стек
+## Status
 
-- Next.js + Payload CMS (адмінка)
-- PostgreSQL
-- Docker
-- Хостинг: Hetzner, фото: Cloudflare R2, DNS: Cloudflare
+Early development. The local environment, the CMS and the database are set up.
+The data model (brands, models, cars) is the next step. The public catalog pages are not built yet.
 
-## Документація
+## Tech stack
 
-- [Технічне завдання](docs/tech-spec.md)
+- [Next.js](https://nextjs.org/) (App Router, TypeScript)
+- [Payload CMS](https://payloadcms.com/) 3 (admin panel runs inside the same app)
+- PostgreSQL 17 (local development in Docker Compose)
 
-## Статус
+Planned: Cloudflare R2 for photos, VPS deployment with Docker, preview deployments on Vercel.
 
-- [x] Етап 1: середовище розробки (WSL2, Git, Node, Docker)
-- [ ] Етап 2: макети
-- [ ] Етап 3: дані й адмінка
+## Planned features
+
+- Car catalog with filters and a page for each car
+- Admin panel for adding, editing and deactivating cars
+- Inactive cars are removed automatically after 7 days
+- Prices stored in USD and shown in other currencies by the National Bank of Ukraine rate
+- VIN validation (17 characters, without the letters I, O, Q)
+
+## Run locally
+
+Requirements: Git, Docker Desktop, and Node.js supported by Payload
+(22.23.5+, 24.22.3+ or 26.13.1+).
+
+```bash
+git clone https://github.com/danhalkvk/Leopolis-SV-Auto.git
+cd Leopolis-SV-Auto
+cp .env.example .env
+```
+
+Open `.env` and replace every `change-me` value:
+
+- `POSTGRES_PASSWORD`: generate with `openssl rand -hex 16`
+- `PAYLOAD_SECRET`: generate with `openssl rand -hex 32`
+- `DATABASE_URL`: use the same password, for example
+  `postgres://leoauto:<your-password>@127.0.0.1:5432/leoauto`
+
+Start the database and the app:
+
+```bash
+docker compose -f docker-compose.dev.yml up -d
+npm install
+npm run dev
+```
+
+Open <http://localhost:3000/admin> and create the first admin user.
+
+Stop the database when you are done (the data is kept):
+
+```bash
+docker compose -f docker-compose.dev.yml stop
+```
+
+## Project structure
+
+- `src/` is the application: Next.js app, Payload configuration and collections
+- `docker-compose.dev.yml` is the local PostgreSQL database
+- `.env.example` lists the required environment variables (copy it to `.env`, never commit `.env`)
+
+## Roadmap
+
+- [x] Local environment: Next.js, Payload CMS, PostgreSQL in Docker
+- [ ] Collections: brands, models, cars
+- [ ] Photo storage
+- [ ] Car lifecycle: automatic removal of inactive cars
+- [ ] Public catalog and car pages
+- [ ] Deployment
+
+## License
+
+The source code is released under the [MIT License](LICENSE).
+The logo, texts and photos of the business are not part of the license and belong to their respective owners.
