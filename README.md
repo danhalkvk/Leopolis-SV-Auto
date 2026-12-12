@@ -82,7 +82,7 @@ DATABASE_URL=postgres://leoauto:<your-password>@127.0.0.1:5432/leoauto_test npm 
 - [x] Local environment: Next.js, Payload CMS, PostgreSQL in Docker
 - [x] Collections: brands, models, cars; globals: site settings, about page
 - [x] Photo storage: WebP sizes, optional Cloudflare R2
-- [ ] Car lifecycle: automatic removal of inactive cars
+- [x] Car lifecycle: automatic removal of inactive cars after 7 days
 - [ ] Public catalog and car pages
 - [ ] Deployment
 
