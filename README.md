@@ -8,7 +8,8 @@ This repository is public as a demonstration of the project. It is under active 
 ## Status
 
 Early development. The local environment, the CMS, the database and the data model
-(brands, models, cars, site settings) are set up. The public catalog pages are not built yet.
+(brands, models, cars, site settings) are set up. The public catalog (home page, filtered car list, basic car page) is built;
+the full car page, lead forms and deployment are not.
 
 ## Tech stack
 
@@ -70,11 +71,14 @@ docker exec leoauto-db createdb -U leoauto leoauto_test
 DATABASE_URL=postgres://leoauto:<your-password>@127.0.0.1:5432/leoauto_test npm run test:int
 ```
 
+Unit tests (formatting, currency, catalog filters) need no database: `npm run test:unit`.
+
 ## Project structure
 
 - `src/` is the application: Next.js app, Payload configuration and collections
 - `docker-compose.dev.yml` is the local PostgreSQL database
-- `tests/int/` are integration tests that run against a real PostgreSQL database
+- `src/content/site.ts` holds all site texts and photos in one place (placeholders until the real ones arrive)
+- `tests/unit/` are unit tests, `tests/int/` are integration tests that run against a real PostgreSQL database
 - `.env.example` lists the required environment variables (copy it to `.env`, never commit `.env`)
 
 ## Roadmap
@@ -83,7 +87,8 @@ DATABASE_URL=postgres://leoauto:<your-password>@127.0.0.1:5432/leoauto_test npm 
 - [x] Collections: brands, models, cars; globals: site settings, about page
 - [x] Photo storage: WebP sizes, optional Cloudflare R2
 - [x] Car lifecycle: automatic removal of inactive cars after 7 days
-- [ ] Public catalog and car pages
+- [x] Public catalog: home page, filters, sorting, pagination (texts and photos are placeholders)
+- [ ] Full car page, SEO, lead forms
 - [ ] Deployment
 
 ## License
