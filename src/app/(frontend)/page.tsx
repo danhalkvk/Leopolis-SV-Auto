@@ -1,59 +1,71 @@
-import { headers as getHeaders } from 'next/headers.js'
-import Image from 'next/image'
-import { getPayload } from 'payload'
+import Link from 'next/link'
 import React from 'react'
-import { fileURLToPath } from 'url'
 
-import config from '@/payload.config'
-import './styles.css'
+import { CarCard } from '@/components/CarCard'
+import { SITE } from '@/content/site'
+import { getFacets, parseFilters, queryCars } from '@/lib/catalog'
+import { getPayloadClient, getRates } from '@/lib/data'
 
 export default async function HomePage() {
-  const headers = await getHeaders()
-  const payloadConfig = await config
-  const payload = await getPayload({ config: payloadConfig })
-  const { user } = await payload.auth({ headers })
-
-  const fileURL = `vscode://file/${fileURLToPath(import.meta.url)}`
+  const payload = await getPayloadClient()
+  const [rates, facets] = await Promise.all([getRates(), getFacets(await getPayloadClient())])
+  const filters = parseFilters({})
+  const latest = await queryCars(payload, filters, rates, 8)
+  const hero = SITE.hero
 
   return (
-    <div className="home">
-      <div className="content">
-        <picture>
-          <source srcSet="https://raw.githubusercontent.com/payloadcms/payload/3.x/packages/ui/src/assets/payload-favicon.svg" />
-          <Image
-            alt="Payload Logo"
-            height={65}
-            src="https://raw.githubusercontent.com/payloadcms/payload/3.x/packages/ui/src/assets/payload-favicon.svg"
-            width={65}
-          />
-        </picture>
-        {!user && <h1>Welcome to your new project.</h1>}
-        {user && <h1>Welcome back, {user.email}</h1>}
-        <div className="links">
-          <a
-            className="admin"
-            href={payloadConfig.routes.admin}
-            rel="noopener noreferrer"
-            target="_blank"
-          >
-            Go to admin panel
-          </a>
-          <a
-            className="docs"
-            href="https://payloadcms.com/docs"
-            rel="noopener noreferrer"
-            target="_blank"
-          >
-            Documentation
-          </a>
+    <>
+      <section className="hero">
+        <div className="container hero__grid">
+          <div>
+            <h1>{hero.title}</h1>
+            <p className="hero__sub">{hero.subtitle}</p>
+            <form method="get" action="/avto" className="quick-search">
+              <select name="brand" defaultValue="" aria-label="Марка">
+                <option value="">Усі марки</option>
+                {facets.brands.map((b) => (
+                  <option key={b.slug} value={b.slug}>
+                    {b.name} ({b.count})
+                  </option>
+                ))}
+              </select>
+              <input type="number" name="price_to" inputMode="numeric" min={0} placeholder="Ціна до, $" aria-label="Ціна до, $" />
+              <button type="submit" className="btn btn--red">
+                Знайти авто
+              </button>
+            </form>
+          </div>
+          {hero.photo ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img className="hero__photo" src={hero.photo.src} alt={hero.photo.alt} />
+          ) : (
+            <div className="hero__photo hero__photo--empty" role="img" aria-label="Фото майданчика буде додано" />
+          )}
         </div>
-      </div>
-      <div className="footer">
-        <p>Update this page by editing</p>
-        <a className="codeLink" href={fileURL}>
-          <code>app/(frontend)/page.tsx</code>
-        </a>
-      </div>
-    </div>
+      </section>
+
+      <section className="container section">
+        <div className="section__head">
+          <h2>Нові надходження</h2>
+          <Link href="/avto">Усі авто →</Link>
+        </div>
+        {latest.docs.length ? (
+          <div className="grid">
+            {latest.docs.map((car, i) => (
+              <CarCard key={car.id} car={car} currency="USD" rates={rates} eager={i < 4} />
+            ))}
+          </div>
+        ) : (
+          <p className="empty">Поки що в наявності немає авто. Зазирніть пізніше.</p>
+        )}
+      </section>
+
+      {SITE.about ? (
+        <section className="container section" id="about">
+          <h2>{SITE.about.title}</h2>
+          <p>{SITE.about.intro}</p>
+        </section>
+      ) : null}
+    </>
   )
 }

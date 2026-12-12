@@ -8,7 +8,7 @@ export default defineConfig({
     // node, а не jsdom: Payload і sharp працюють на сервері; у jsdom падає визначення типу файлів.
     environment: 'node',
     setupFiles: ['./vitest.setup.ts'],
-    include: ['tests/int/**/*.int.spec.ts'],
+    include: ['tests/unit/**/*.unit.spec.ts', 'tests/int/**/*.int.spec.ts'],
     // Усі файли ділять одну базу, тож запускаємо їх по черзі (задача очищення чіпає всі неактивні авто).
     fileParallelism: false,
   },
