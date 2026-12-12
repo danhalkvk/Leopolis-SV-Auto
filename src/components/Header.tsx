@@ -6,8 +6,11 @@ import { getSettings } from '@/lib/data'
 
 import { CopyPhoneButton } from './CopyPhoneButton'
 
-// Пункти меню ведуть лише на сторінки, які вже існують; «Про нас», «Продати авто» й «Контакти» додамо з їхніми текстами.
-const NAV = [{ href: '/avto', label: 'Авто в наявності' }]
+// Пункти меню ведуть лише на сторінки, які вже існують; «Про нас» і «Контакти» додамо з їхніми текстами.
+const NAV = [
+  { href: '/avto', label: 'Авто в наявності' },
+  { href: '/prodaty-avto', label: 'Продати авто' },
+]
 
 export async function Header() {
   const settings = await getSettings()

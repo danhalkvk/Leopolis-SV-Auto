@@ -9,7 +9,8 @@ This repository is public as a demonstration of the project. It is under active 
 
 Early development. The local environment, the CMS, the database and the data model
 (brands, models, cars, site settings) are set up. The public catalog (home page, filtered car list) and the full car page
-(gallery, messengers, similar cars, SEO) are built; lead forms and deployment are not.
+(gallery, messengers, similar cars, SEO) are built, as are the lead forms
+(question about a car, sell your car) with Telegram notifications; deployment is not.
 
 ## Tech stack
 
@@ -89,7 +90,7 @@ Unit tests (formatting, currency, catalog filters) need no database: `npm run te
 - [x] Car lifecycle: automatic removal of inactive cars after 7 days
 - [x] Public catalog: home page, filters, sorting, pagination (texts and photos are placeholders)
 - [x] Full car page: gallery, VIN copy, messengers, similar cars, SEO, redirect of removed cars
-- [ ] Lead forms (questions, sell your car) with Telegram notifications
+- [x] Lead forms (questions, sell your car): anti-spam (honeypot, rate limit, Cloudflare Turnstile), Telegram notifications
 - [ ] Deployment
 
 ## License

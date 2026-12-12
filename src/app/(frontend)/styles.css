@@ -84,10 +84,11 @@ h2 { font-size: clamp(1.25rem, 2.5vw, 1.6rem); }
 }
 
 /* Поля форм: 16px, щоб iOS не наближав екран */
-select, input[type='number'] {
+select, input:not([type='checkbox'], [type='radio'], [type='hidden']), textarea {
   min-height: 44px; width: 100%; padding: 0 0.7rem; font: inherit; font-size: 16px;
   border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink);
 }
+textarea { padding: 0.6rem 0.7rem; min-height: 100px; resize: vertical; }
 select:disabled { background: #f0efea; color: var(--muted); }
 
 /* Секції й сітка карток (auto-fit: кількість колонок підбирається сама) */
@@ -168,6 +169,19 @@ select:disabled { background: #f0efea; color: var(--muted); }
 .car__desc { margin-top: 1.5rem; max-width: 70ch; }
 .similar { margin-top: 2.5rem; }
 @media (min-width: 921px) { .car__layout { grid-template-columns: 1.6fr 1fr; } .car__side { position: sticky; top: 80px; } }
+
+/* Форми заявок */
+.lead-form { display: grid; gap: 0.9rem; max-width: 520px; }
+.lead-form .field input, .lead-form .field textarea { font-size: 1rem; }
+.range--3 { grid-template-columns: repeat(3, 1fr); }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.field__error, .form-error { color: var(--red-dark); font-size: 0.85rem; margin: 0; }
+.form-ok { padding: 1rem; border-radius: var(--radius); background: #e8f4ec; border: 1px solid #b9dcc4; max-width: 520px; }
+.form-note { font-size: 0.8rem; margin: 0; }
+.car__lead { margin-top: 2rem; }
+.sell__intro { max-width: 70ch; }
+.sell__steps { max-width: 70ch; padding-left: 1.2rem; display: grid; gap: 0.4rem; }
+.sell__form { margin-top: 1.5rem; }
 
 /* Галерея */
 .gallery { min-width: 0; }

@@ -21,6 +21,13 @@ export const SITE = {
   // Поки секція на головній не показується. Коли з'являться тексти — додати їх сюди й вимкнути null.
   about: null as null | { title: string; intro: string },
 
+  sell: {
+    title: 'Продати авто через нас',
+    // TODO: вступний текст і кроки «як ми продаємо авто» (умови, комісія, документи). Поки не показуються.
+    intro: null as null | string,
+    steps: null as null | readonly string[],
+  },
+
   footer: {
     // TODO: короткий опис під логотипом
     description: null as null | string,

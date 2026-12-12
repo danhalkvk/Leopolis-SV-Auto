@@ -10,6 +10,7 @@ import { Media } from './collections/Media'
 import { Brands } from './collections/Brands'
 import { Models } from './collections/Models'
 import { Cars } from './collections/Cars'
+import { Leads } from './collections/Leads'
 import { Settings } from './globals/Settings'
 import { About } from './globals/About'
 import { storagePlugins } from './storage'
@@ -25,7 +26,7 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Users, Media, Brands, Models, Cars],
+  collections: [Users, Media, Brands, Models, Cars, Leads],
   globals: [Settings, About],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',

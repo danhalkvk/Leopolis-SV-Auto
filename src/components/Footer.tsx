@@ -59,6 +59,9 @@ export async function Footer() {
             <li>
               <Link href="/avto">Авто в наявності</Link>
             </li>
+            <li>
+              <Link href="/prodaty-avto">Продати авто</Link>
+            </li>
             {socials.map((x) => (
               <li key={x.label}>
                 <a href={x.href!} target="_blank" rel="noopener noreferrer">

@@ -72,6 +72,7 @@ export interface Config {
     brands: Brand;
     models: Model;
     cars: Car;
+    leads: Lead;
     'payload-kv': PayloadKv;
     'payload-jobs': PayloadJob;
     'payload-locked-documents': PayloadLockedDocument;
@@ -85,6 +86,7 @@ export interface Config {
     brands: BrandsSelect<false> | BrandsSelect<true>;
     models: ModelsSelect<false> | ModelsSelect<true>;
     cars: CarsSelect<false> | CarsSelect<true>;
+    leads: LeadsSelect<false> | LeadsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-jobs': PayloadJobsSelect<false> | PayloadJobsSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
@@ -315,6 +317,32 @@ export interface Car {
   createdAt: string;
 }
 /**
+ * Заявки з форм на сайті. Нова заявка також приходить у Telegram.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "leads".
+ */
+export interface Lead {
+  id: number;
+  type: 'question' | 'sell';
+  status: 'new' | 'in_progress' | 'closed';
+  name: string;
+  phone: string;
+  car?: (number | null) | Car;
+  message?: string | null;
+  sell?: {
+    brand?: string | null;
+    model?: string | null;
+    year?: number | null;
+    mileageKm?: number | null;
+    priceUsd?: number | null;
+    description?: string | null;
+  };
+  notes?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
@@ -458,6 +486,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'cars';
         value: number | Car;
+      } | null)
+    | ({
+        relationTo: 'leads';
+        value: number | Lead;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -633,6 +665,31 @@ export interface CarsSelect<T extends boolean = true> {
   slug?: T;
   publishedAt?: T;
   deactivatedAt?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "leads_select".
+ */
+export interface LeadsSelect<T extends boolean = true> {
+  type?: T;
+  status?: T;
+  name?: T;
+  phone?: T;
+  car?: T;
+  message?: T;
+  sell?:
+    | T
+    | {
+        brand?: T;
+        model?: T;
+        year?: T;
+        mileageKm?: T;
+        priceUsd?: T;
+        description?: T;
+      };
+  notes?: T;
   updatedAt?: T;
   createdAt?: T;
 }

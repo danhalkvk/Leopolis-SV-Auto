@@ -7,6 +7,7 @@ import { CarCard } from '@/components/CarCard'
 import { ContactButtons, MobileContactBar } from '@/components/ContactButtons'
 import { CopyButton } from '@/components/CopyButton'
 import { Gallery, type GalleryPhoto } from '@/components/Gallery'
+import { LeadForm } from '@/components/LeadForm'
 import { convertFromUsd, formatMoney } from '@/lib/currency'
 import { getPayloadClient, getRates, getSettings } from '@/lib/data'
 import { carTitle, formatEngine, formatMileage } from '@/lib/format'
@@ -143,6 +144,12 @@ export default async function CarPage({ params }: Props) {
           <RichText data={car.description} />
         </div>
       ) : null}
+
+      <section className="car__lead" id="lead" aria-labelledby="lead-title">
+        <h2 id="lead-title">Є питання щодо цього авто?</h2>
+        <p className="muted">Залиште номер, і ми зателефонуємо.</p>
+        <LeadForm type="question" carId={car.id} turnstileSiteKey={process.env.TURNSTILE_SITE_KEY} />
+      </section>
 
       {similar.length ? (
         <section className="similar" aria-labelledby="similar-title">
