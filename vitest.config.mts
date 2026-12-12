@@ -9,5 +9,7 @@ export default defineConfig({
     environment: 'node',
     setupFiles: ['./vitest.setup.ts'],
     include: ['tests/int/**/*.int.spec.ts'],
+    // Усі файли ділять одну базу, тож запускаємо їх по черзі (задача очищення чіпає всі неактивні авто).
+    fileParallelism: false,
   },
 })
