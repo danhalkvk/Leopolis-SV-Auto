@@ -7,8 +7,8 @@ This repository is public as a demonstration of the project. It is under active 
 
 ## Status
 
-Early development. The local environment, the CMS and the database are set up.
-The data model (brands, models, cars) is the next step. The public catalog pages are not built yet.
+Early development. The local environment, the CMS, the database and the data model
+(brands, models, cars, site settings) are set up. The public catalog pages are not built yet.
 
 ## Tech stack
 
@@ -60,16 +60,27 @@ Stop the database when you are done (the data is kept):
 docker compose -f docker-compose.dev.yml stop
 ```
 
+## Tests
+
+Integration tests use the Payload Local API on a real PostgreSQL database.
+Use a separate database so your development data is never touched:
+
+```bash
+docker exec leoauto-db createdb -U leoauto leoauto_test
+DATABASE_URL=postgres://leoauto:<your-password>@127.0.0.1:5432/leoauto_test npm run test:int
+```
+
 ## Project structure
 
 - `src/` is the application: Next.js app, Payload configuration and collections
 - `docker-compose.dev.yml` is the local PostgreSQL database
+- `tests/int/` are integration tests that run against a real PostgreSQL database
 - `.env.example` lists the required environment variables (copy it to `.env`, never commit `.env`)
 
 ## Roadmap
 
 - [x] Local environment: Next.js, Payload CMS, PostgreSQL in Docker
-- [ ] Collections: brands, models, cars
+- [x] Collections: brands, models, cars; globals: site settings, about page
 - [ ] Photo storage
 - [ ] Car lifecycle: automatic removal of inactive cars
 - [ ] Public catalog and car pages

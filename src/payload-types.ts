@@ -69,6 +69,9 @@ export interface Config {
   collections: {
     users: User;
     media: Media;
+    brands: Brand;
+    models: Model;
+    cars: Car;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -78,6 +81,9 @@ export interface Config {
   collectionsSelect: {
     users: UsersSelect<false> | UsersSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
+    brands: BrandsSelect<false> | BrandsSelect<true>;
+    models: ModelsSelect<false> | ModelsSelect<true>;
+    cars: CarsSelect<false> | CarsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -87,8 +93,14 @@ export interface Config {
     defaultIDType: number;
   };
   fallbackLocale: null;
-  globals: {};
-  globalsSelect: {};
+  globals: {
+    settings: Setting;
+    about: About;
+  };
+  globalsSelect: {
+    settings: SettingsSelect<false> | SettingsSelect<true>;
+    about: AboutSelect<false> | AboutSelect<true>;
+  };
   locale: null;
   widgets: {
     collections: CollectionsWidget;
@@ -164,6 +176,107 @@ export interface Media {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "brands".
+ */
+export interface Brand {
+  id: number;
+  name: string;
+  /**
+   * Створюється автоматично з назви.
+   */
+  slug?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "models".
+ */
+export interface Model {
+  id: number;
+  name: string;
+  brand: number | Brand;
+  /**
+   * Створюється автоматично з марки та назви.
+   */
+  slug?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "cars".
+ */
+export interface Car {
+  id: number;
+  /**
+   * Неактивні авто можна відновити протягом 7 днів, потім їх видалить фонова задача.
+   */
+  status: 'draft' | 'active' | 'inactive';
+  brand: number | Brand;
+  model: number | Model;
+  year: number;
+  priceUsd: number;
+  mileageKm: number;
+  fuelType: 'petrol' | 'diesel' | 'lpg-petrol' | 'hybrid' | 'electric';
+  /**
+   * Наприклад, 2.0. Для електромобіля не заповнюється.
+   */
+  engineVolumeL?: number | null;
+  batteryKwh?: number | null;
+  gearbox: 'manual' | 'automatic' | 'robot' | 'cvt';
+  drive: 'fwd' | 'rwd' | 'awd';
+  bodyType: 'sedan' | 'wagon' | 'hatchback' | 'suv' | 'minivan' | 'coupe' | 'convertible' | 'pickup' | 'liftback';
+  /**
+   * 17 символів, латиниця й цифри (без I, O, Q). Автоматично великими літерами.
+   */
+  vin?: string | null;
+  description?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  /**
+   * Перше фото — головне (показується в каталозі). Порядок можна змінювати перетягуванням.
+   */
+  photos?:
+    | {
+        image: number | Media;
+        id?: string | null;
+      }[]
+    | null;
+  ownerName?: string | null;
+  ownerPhone?: string | null;
+  sourceType?: ('owner' | 'dealer') | null;
+  minPriceUsd?: number | null;
+  /**
+   * Логіку розрахунку комісії ще уточнюємо з власником сайту.
+   */
+  commission?: number | null;
+  acceptedAt?: string | null;
+  autoRiaUrl?: string | null;
+  internalNotes?: string | null;
+  /**
+   * Створюється автоматично, напр. audi-a6-2015-123.
+   */
+  slug?: string | null;
+  publishedAt?: string | null;
+  deactivatedAt?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -193,6 +306,18 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'media';
         value: number | Media;
+      } | null)
+    | ({
+        relationTo: 'brands';
+        value: number | Brand;
+      } | null)
+    | ({
+        relationTo: 'models';
+        value: number | Model;
+      } | null)
+    | ({
+        relationTo: 'cars';
+        value: number | Car;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -279,6 +404,66 @@ export interface MediaSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "brands_select".
+ */
+export interface BrandsSelect<T extends boolean = true> {
+  name?: T;
+  slug?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "models_select".
+ */
+export interface ModelsSelect<T extends boolean = true> {
+  name?: T;
+  brand?: T;
+  slug?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "cars_select".
+ */
+export interface CarsSelect<T extends boolean = true> {
+  status?: T;
+  brand?: T;
+  model?: T;
+  year?: T;
+  priceUsd?: T;
+  mileageKm?: T;
+  fuelType?: T;
+  engineVolumeL?: T;
+  batteryKwh?: T;
+  gearbox?: T;
+  drive?: T;
+  bodyType?: T;
+  vin?: T;
+  description?: T;
+  photos?:
+    | T
+    | {
+        image?: T;
+        id?: T;
+      };
+  ownerName?: T;
+  ownerPhone?: T;
+  sourceType?: T;
+  minPriceUsd?: T;
+  commission?: T;
+  acceptedAt?: T;
+  autoRiaUrl?: T;
+  internalNotes?: T;
+  slug?: T;
+  publishedAt?: T;
+  deactivatedAt?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv_select".
  */
 export interface PayloadKvSelect<T extends boolean = true> {
@@ -316,6 +501,99 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   batch?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "settings".
+ */
+export interface Setting {
+  id: number;
+  phone?: string | null;
+  viber?: string | null;
+  telegram?: string | null;
+  whatsapp?: string | null;
+  address?: string | null;
+  latitude?: number | null;
+  longitude?: number | null;
+  /**
+   * Наприклад: «Пн–Сб» — «09:00–18:00», «Нд» — «вихідний». Вихідні дні уточнюємо з власником.
+   */
+  schedule?:
+    | {
+        days: string;
+        hours: string;
+        id?: string | null;
+      }[]
+    | null;
+  instagram?: string | null;
+  facebook?: string | null;
+  youtube?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "about".
+ */
+export interface About {
+  id: number;
+  title?: string | null;
+  content?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  photo?: (number | null) | Media;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "settings_select".
+ */
+export interface SettingsSelect<T extends boolean = true> {
+  phone?: T;
+  viber?: T;
+  telegram?: T;
+  whatsapp?: T;
+  address?: T;
+  latitude?: T;
+  longitude?: T;
+  schedule?:
+    | T
+    | {
+        days?: T;
+        hours?: T;
+        id?: T;
+      };
+  instagram?: T;
+  facebook?: T;
+  youtube?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "about_select".
+ */
+export interface AboutSelect<T extends boolean = true> {
+  title?: T;
+  content?: T;
+  photo?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
