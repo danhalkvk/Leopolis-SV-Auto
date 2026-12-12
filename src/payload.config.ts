@@ -12,6 +12,7 @@ import { Models } from './collections/Models'
 import { Cars } from './collections/Cars'
 import { Settings } from './globals/Settings'
 import { About } from './globals/About'
+import { storagePlugins } from './storage'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -36,5 +37,5 @@ export default buildConfig({
     },
   }),
   sharp,
-  plugins: [],
+  plugins: [...storagePlugins()],
 })
